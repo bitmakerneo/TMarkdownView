@@ -1,0 +1,26 @@
+#------------------------------------------------------------------------------
+VERSION = BWS.01
+#------------------------------------------------------------------------------
+!ifndef ROOT
+ROOT = $(MAKEDIR)\..
+!endif
+#------------------------------------------------------------------------------
+MAKE = $(ROOT)\bin\make.exe -$(MAKEFLAGS) -f$**
+DCC = $(ROOT)\bin\dcc32.exe $**
+BRCC = $(ROOT)\bin\brcc32.exe $**
+#------------------------------------------------------------------------------
+PROJECTS = GenerateMarkdownViewIcons.exe MarkdownViewTests.exe MarkdownViewDemo.exe
+#------------------------------------------------------------------------------
+default: $(PROJECTS)
+#------------------------------------------------------------------------------
+
+MarkdownViewDemo.exe: demo\MarkdownViewDemo.dpr
+  $(DCC)
+
+MarkdownViewTests.exe: test\MarkdownViewTests.dpr
+  $(DCC)
+
+GenerateMarkdownViewIcons.exe: res\GenerateMarkdownViewIcons.dpr
+  $(DCC)
+
+

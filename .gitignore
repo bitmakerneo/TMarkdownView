@@ -1,0 +1,31 @@
+# Compiled binaries and units
+bin/*
+!bin/.gitkeep
+dcu/**
+!dcu/**/
+!dcu/**/.gitkeep
+!dcu/d7/.gitkeep
+!dcu/d13/x86/.gitkeep
+!dcu/d13/x64/.gitkeep
+*.exe
+*.dll
+*.bpl
+*.dcp
+*.dcu
+*.obj
+*.o
+*.rsm
+*.map
+*.drc
+
+# Delphi IDE temporary & local user files
+*.~*
+*.bak
+*.ddp
+*.dsk
+*.local
+*.identcache
+*.projdata
+*.tvsconfig
+__history/
+__recovery/

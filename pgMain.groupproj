@@ -1,0 +1,60 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{1E7A63AE-323B-413F-BCBF-6827EAD267D8}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="res\GenerateMarkdownViewIcons.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="test\MarkdownViewTests.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="demo\MarkdownViewDemo.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="GenerateMarkdownViewIcons">
+        <MSBuild Projects="res\GenerateMarkdownViewIcons.dproj"/>
+    </Target>
+    <Target Name="GenerateMarkdownViewIcons:Clean">
+        <MSBuild Projects="res\GenerateMarkdownViewIcons.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="GenerateMarkdownViewIcons:Make">
+        <MSBuild Projects="res\GenerateMarkdownViewIcons.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MarkdownViewTests">
+        <MSBuild Projects="test\MarkdownViewTests.dproj"/>
+    </Target>
+    <Target Name="MarkdownViewTests:Clean">
+        <MSBuild Projects="test\MarkdownViewTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MarkdownViewTests:Make">
+        <MSBuild Projects="test\MarkdownViewTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MarkdownViewDemo">
+        <MSBuild Projects="demo\MarkdownViewDemo.dproj"/>
+    </Target>
+    <Target Name="MarkdownViewDemo:Clean">
+        <MSBuild Projects="demo\MarkdownViewDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MarkdownViewDemo:Make">
+        <MSBuild Projects="demo\MarkdownViewDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="GenerateMarkdownViewIcons;MarkdownViewTests;MarkdownViewDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="GenerateMarkdownViewIcons:Clean;MarkdownViewTests:Clean;MarkdownViewDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="GenerateMarkdownViewIcons:Make;MarkdownViewTests:Make;MarkdownViewDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
