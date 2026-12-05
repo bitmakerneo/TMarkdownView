@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{9D64ACC2-6FAA-4826-8FF8-63D92122E430}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="demo.fmx\MarkdownViewFMXDemo.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="test.fmx\MarkdownViewFMXTests.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="MarkdownViewFMXDemo">
+        <MSBuild Projects="demo.fmx\MarkdownViewFMXDemo.dproj"/>
+    </Target>
+    <Target Name="MarkdownViewFMXDemo:Clean">
+        <MSBuild Projects="demo.fmx\MarkdownViewFMXDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MarkdownViewFMXDemo:Make">
+        <MSBuild Projects="demo.fmx\MarkdownViewFMXDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="MarkdownViewFMXTests">
+        <MSBuild Projects="test.fmx\MarkdownViewFMXTests.dproj"/>
+    </Target>
+    <Target Name="MarkdownViewFMXTests:Clean">
+        <MSBuild Projects="test.fmx\MarkdownViewFMXTests.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="MarkdownViewFMXTests:Make">
+        <MSBuild Projects="test.fmx\MarkdownViewFMXTests.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="MarkdownViewFMXDemo;MarkdownViewFMXTests"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="MarkdownViewFMXDemo:Clean;MarkdownViewFMXTests:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="MarkdownViewFMXDemo:Make;MarkdownViewFMXTests:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

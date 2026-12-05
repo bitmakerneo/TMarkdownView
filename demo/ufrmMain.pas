@@ -37,7 +37,9 @@ implementation
 {$R *.dfm}
 
 uses
-  ShellAPI;
+  ShellAPI,
+
+  RichViewCoreEngine;
 
 { TfrmMain }
 

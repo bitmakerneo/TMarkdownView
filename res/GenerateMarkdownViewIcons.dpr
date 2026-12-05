@@ -8,7 +8,7 @@ uses
   Graphics,
   SysUtils;
 
-procedure GenerateMarkdownViewIconsRes(const aOutputResFileName: string);
+procedure GenerateMarkdownViewIconsRes(const aOutputResFileName, aSuffix: string);
 const
   ICON_SIZE = 24;
   BMP_FILE_HEADER_SIZE = SizeOf(TBitmapFileHeader);
@@ -146,7 +146,7 @@ begin
   lFileStream := TFileStream.Create(aOutputResFileName, fmCreate);
   try
     _WriteEmptyResHeader(lFileStream);
-    _SaveIconToRes(lFileStream, 'TMARKDOWNVIEW');
+    _SaveIconToRes(lFileStream, 'TMARKDOWNVIEW' + aSuffix);
   finally
     lFileStream.Free;
   end;
@@ -161,7 +161,12 @@ begin
     else
       lResFileName := ExtractFilePath(ParamStr(0)) + 'MarkdownViewIcons.res';
 
-    GenerateMarkdownViewIconsRes(lResFileName);
+    GenerateMarkdownViewIconsRes(lResFileName, ''{aSuffix});
+    WriteLn('Generated: ', lResFileName);
+
+    lResFileName := ChangeFileExt(lResFileName, ''{Extension});
+    lResFileName := lResFileName + 'FMX.res';
+    GenerateMarkdownViewIconsRes(lResFileName, 'FMX'{aSuffix});
     WriteLn('Generated: ', lResFileName);
   except
     on E: Exception do

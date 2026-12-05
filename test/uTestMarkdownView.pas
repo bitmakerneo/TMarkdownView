@@ -34,6 +34,11 @@ type
 
 implementation
 
+uses
+  MarkdownParserEngine;
+
+{ TTestMarkdownView }
+
 procedure TTestMarkdownView.SetUp;
 begin
   fForm := TForm.Create(nil);

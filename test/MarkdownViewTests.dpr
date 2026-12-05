@@ -10,8 +10,6 @@ uses
   MarkdownView in '..\src\MarkdownView.pas',
   uTestMarkdownView in 'uTestMarkdownView.pas';
 
-{$R *.res}
-
 begin
   Application.Initialize;
   if IsConsole then

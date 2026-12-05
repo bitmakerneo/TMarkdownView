@@ -7,6 +7,8 @@ dcu/**
 !dcu/d7/.gitkeep
 !dcu/d13/x86/.gitkeep
 !dcu/d13/x64/.gitkeep
+!dcu/d13.fmx/x86/.gitkeep
+!dcu/d13.fmx/x64/.gitkeep
 *.exe
 *.dll
 *.bpl
